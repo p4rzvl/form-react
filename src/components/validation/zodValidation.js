@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 export const validateZod = (value, validationRule) => {
-    if (!validationRule || validationRule.zod) return null;
+    if (!validationRule || !validationRule.zod) return null;
 
     try {
         validationRule.zod.parse(value);

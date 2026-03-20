@@ -1,7 +1,7 @@
 export const validateCustom = async (value, validationRule, formValues) => {
     if (!validationRule) return null;
 
-    if(validationRule.required){
+    if (validationRule.required) {
         if (
             value === undefined ||
             value === null ||
@@ -18,10 +18,10 @@ export const validateCustom = async (value, validationRule, formValues) => {
         }
     }
 
-    if (validationRule.compulsaryTags && Array.isArray(value)) {
-        for (const t of validationRule.compulsaryTags) {
+    if (validationRule.compulsoryTags && Array.isArray(value)) {
+        for (const t of validationRule.compulsoryTags) {
             if (!value.find(valTag => valTag.id === t || valTag.text === t)) {
-                return validationRule.compulsaryTagsMessage || `Missing required tag: ${t}`;
+                return validationRule.compulsoryTagsMessage || `Missing required tag: ${t}`;
             }
         }
     }
